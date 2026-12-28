@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "@nestjs/schematics": "12.1.0",
+    "@nx/eslint": "24.2.1",
     "@nx/eslint-plugin": "24.2.1",
     "@nx/js": "24.2.1",
     "@nx/nest": "24.2.1",
