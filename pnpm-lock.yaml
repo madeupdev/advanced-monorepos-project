@@ -190,21 +190,6 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/archivo-black':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource/atkinson-hyperlegible':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@madeup-video/contracts':
-        specifier: workspace:*
-        version: link:libs/contracts
-      '@madeup-video/database':
-        specifier: workspace:*
-        version: link:libs/database
-      '@madeup-video/ui':
-        specifier: workspace:*
-        version: link:libs/ui
       '@prisma/adapter-pg':
         specifier: 7.10.1
         version: 7.10.1
@@ -214,22 +199,10 @@ importers:
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
-      next:
-        specifier: 16.5.3
-        version: 16.5.3(@babel/core@7.29.7(supports-color@8.1.1))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pg:
         specifier: ^8.23.1
         version: 8.23.1
-      react:
-        specifier: 19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: 19.3.1
-        version: 19.3.1(react@19.3.1)
     devDependencies:
-      '@madeup-video/testing':
-        specifier: workspace:*
-        version: link:libs/testing
       '@nx/eslint-plugin':
         specifier: 24.2.1
         version: 24.2.1(@babel/traverse@7.29.8(supports-color@8.1.1))(@typescript-eslint/parser@8.65.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint-plugin-import@2.32.0)(eslint-plugin-jsx-a11y@6.10.2(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1)))(eslint-plugin-react-hooks@7.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-react@7.37.5(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1)))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(nx@24.2.1(typescript@6.0.3))(supports-color@8.1.1)(typescript-eslint@8.65.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
@@ -248,12 +221,6 @@ importers:
       '@types/pg':
         specifier: ^8.23.1
         version: 8.23.1
-      '@types/react':
-        specifier: ^19.3.4
-        version: 19.3.4
-      '@types/react-dom':
-        specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.4)
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -272,6 +239,52 @@ importers:
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.12)(vite@8.1.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.16)(yaml@2.9.0))
+
+  apps/storefront:
+    dependencies:
+      '@fontsource/archivo-black':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/atkinson-hyperlegible':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@madeup-video/contracts':
+        specifier: workspace:*
+        version: link:../../libs/contracts
+      '@madeup-video/database':
+        specifier: workspace:*
+        version: link:../../libs/database
+      '@madeup-video/ui':
+        specifier: workspace:*
+        version: link:../../libs/ui
+      next:
+        specifier: 16.5.3
+        version: 16.5.3(@babel/core@7.29.7(supports-color@8.1.1))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@madeup-video/testing':
+        specifier: workspace:*
+        version: link:../../libs/testing
+      '@playwright/test':
+        specifier: 1.66.1
+        version: 1.66.1
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.1.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.16)(yaml@2.9.0))
@@ -2060,6 +2073,9 @@ packages:
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
       '@types/react': ^19.3.0
+
+  '@types/react@19.2.17':
+    resolution: {integrity: sha512-MXfmqaVPEVgkBT/aY0aGCkRWWtByiYQXo3xdQ8r5RzuFrPiRn8Gar2tQdXSUQ2GKV3bkXckek89V8wQBY2Q/Aw==}
 
   '@types/react@19.3.4':
     resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
@@ -6634,6 +6650,10 @@ snapshots:
     dependencies:
       '@types/react': 19.3.4
 
+  '@types/react@19.2.17':
+    dependencies:
+      csstype: 3.2.3
+
   '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.3
@@ -6857,12 +6877,12 @@ snapshots:
 
   '@visx/event@4.0.1-alpha.0':
     dependencies:
-      '@types/react': 19.3.4
+      '@types/react': 19.2.17
       '@visx/point': 4.0.1-alpha.0
 
   '@visx/grid@4.0.1-alpha.0(react@19.3.1)':
     dependencies:
-      '@types/react': 19.3.4
+      '@types/react': 19.2.17
       '@visx/curve': 4.0.1-alpha.0
       '@visx/group': 4.0.1-alpha.0(react@19.3.1)
       '@visx/point': 4.0.1-alpha.0
@@ -6873,7 +6893,7 @@ snapshots:
 
   '@visx/group@4.0.1-alpha.0(react@19.3.1)':
     dependencies:
-      '@types/react': 19.3.4
+      '@types/react': 19.2.17
       classnames: 2.5.1
       react: 19.3.1
 
@@ -6882,7 +6902,7 @@ snapshots:
   '@visx/responsive@4.0.1-alpha.0(react@19.3.1)':
     dependencies:
       '@types/lodash': 4.17.28
-      '@types/react': 19.3.4
+      '@types/react': 19.2.17
       lodash: 4.18.1
       react: 19.3.1
 
@@ -6893,7 +6913,7 @@ snapshots:
   '@visx/shape@4.0.1-alpha.0(react@19.3.1)':
     dependencies:
       '@types/lodash': 4.17.28
-      '@types/react': 19.3.4
+      '@types/react': 19.2.17
       '@visx/curve': 4.0.1-alpha.0
       '@visx/group': 4.0.1-alpha.0(react@19.3.1)
       '@visx/scale': 4.0.1-alpha.0

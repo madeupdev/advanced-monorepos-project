@@ -15,7 +15,10 @@ export default defineConfig({
         extends: true,
         test: {
           name: "integration",
-          include: ["tests/integration/**/*.test.ts"],
+          include: [
+            "apps/storefront/tests/integration/**/*.test.ts",
+            "libs/database/tests/**/*.test.ts",
+          ],
           environment: "node",
           setupFiles: ["libs/testing/src/setup.ts"],
           fileParallelism: false,

@@ -85,18 +85,25 @@ const boundaryOptions = {
 export default defineConfig([
   ...nextVitals,
   ...nextTypeScript,
-  { settings: { react: { version: "19.3" } } },
   ...nx.configs["flat/base"],
   {
     files: ["**/*.{js,mjs,cjs,ts,tsx}"],
+    settings: {
+      next: {
+        rootDir: "apps/storefront",
+      },
+      react: {
+        version: "19.3",
+      },
+    },
     rules: {
       "@nx/enforce-module-boundaries": ["error", boundaryOptions],
     },
   },
   {
     files: [
-      "tests/**/*.{ts,tsx}",
-      "playwright.config.ts",
+      "apps/storefront/tests/**/*.{ts,tsx}",
+      "apps/storefront/playwright.config.ts",
     ],
     rules: {
       "@nx/enforce-module-boundaries": [
@@ -127,7 +134,7 @@ export default defineConfig([
     },
   },
   globalIgnores([
-    ".next/**",
+    "apps/storefront/.next/**",
     ".nx/**",
     "coverage/**",
     "generated/prisma/**",
