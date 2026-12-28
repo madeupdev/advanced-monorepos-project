@@ -288,8 +288,9 @@ days as the `playwright-failure-evidence` artifact.
 
 ## What ships
 
-Each app has a `Dockerfile` and a `docker:build` target. This lists the apps a
-change reaches, compared with `main`:
+Each app has a `Dockerfile` and a `docker:build` target. So does `prisma`,
+because migrations ship on their own and run before the apps that need them. This
+lists what a change reaches, compared with `main`:
 
 ```sh
 pnpm exec nx show projects --affected --base=main --withTarget=docker:build
@@ -306,6 +307,12 @@ Two settings are given when a container starts, never while building:
   API. Inside a container, `127.0.0.1` is that container and not the API.
 
 Nothing here publishes an image.
+
+## Releasing a database change
+
+[`fixtures/release-compatibility`](fixtures/release-compatibility/README.md) runs
+an old and a new API against one table, to show which database changes are safe
+while both are live.
 
 ## Toolchain decision
 

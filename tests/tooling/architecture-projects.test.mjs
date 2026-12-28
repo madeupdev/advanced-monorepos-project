@@ -79,10 +79,11 @@ const courseTags = new Map([
   ['@madeup-video/database', ['runtime:server', 'scope:rental', 'type:data-access']],
   ['@madeup-video/ui', ['runtime:browser', 'scope:shared', 'type:ui']],
   ['@madeup-video/testing', ['runtime:server', 'scope:shared', 'type:test']],
+  ['@madeup-video/migrations', ['runtime:server', 'scope:rental', 'type:migrations']],
   ['@madeup-video/repository-tooling', ['runtime:server', 'scope:workspace', 'type:tooling']],
 ]);
 
-test('models the applications, five public libraries, and repository tooling project', async () => {
+test('models the applications, five public libraries, migrations, and repository tooling', async () => {
   const { stdout } = await exec('pnpm', ['exec', 'nx', 'show', 'projects', '--json'], {
     cwd: root,
     encoding: 'utf8',
@@ -95,6 +96,7 @@ test('models the applications, five public libraries, and repository tooling pro
     '@madeup-video/api-e2e',
     '@madeup-video/contracts',
     '@madeup-video/database',
+    '@madeup-video/migrations',
     '@madeup-video/rental-domain',
     '@madeup-video/repository-tooling',
     '@madeup-video/storefront',

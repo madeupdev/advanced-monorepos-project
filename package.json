@@ -7,6 +7,7 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "lecture": "node scripts/lecture.mjs",
+    "demo:release": "node fixtures/release-compatibility/demo.mjs",
     "dev": "node scripts/dev.mjs full",
     "dev:storefront": "node scripts/dev.mjs storefront",
     "dev:api": "node scripts/dev.mjs api",

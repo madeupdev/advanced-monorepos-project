@@ -1,0 +1,22 @@
+{
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "name": "@madeup-video/migrations",
+  "projectType": "application",
+  "sourceRoot": "prisma",
+  "tags": ["type:migrations", "runtime:server", "scope:rental"],
+  "targets": {
+    "docker:build": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/.dockerignore",
+        "{workspaceRoot}/prisma.config.ts"
+      ],
+      "options": {
+        "cwd": ".",
+        "command": "docker build -f prisma/Dockerfile -t madeup-video/migrations ."
+      }
+    }
+  }
+}

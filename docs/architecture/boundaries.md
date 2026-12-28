@@ -16,6 +16,7 @@ runtime, dependency, public-contract, or useful task boundary.
 | database | Prisma access and persistence operations | Server-only runtime boundary |
 | ui | Modest reusable visual primitives | Shared visual ownership boundary |
 | testing | Reusable fixtures and test support | Test-only dependency boundary |
+| migrations | Prisma schema and migrations | Ships on its own, before the apps that need it |
 | repository-tooling | Repository-wide architecture, lifecycle, and configuration checks | Workspace-level validation boundary |
 
 The five entries from `contracts` through `testing` are the complete approved
@@ -61,7 +62,7 @@ library they check, and tooling tests remain under the root `tests` directory. T
 `@madeup-video/testing`; application source does not receive that exception.
 Production code therefore cannot depend on test fixtures.
 
-The database adapter and the test database helper have exact-file allowances
+The database adapter, the test database helper and `prisma/seed.ts` have exact-file allowances
 for the generated Prisma client at `generated/prisma/client`. Generated Prisma output is not an Nx
 project or a handwritten architectural dependency, and its established output
 contract remains unchanged. The allowance applies to no other source file or

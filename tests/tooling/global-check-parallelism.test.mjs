@@ -10,6 +10,7 @@ const allProjects = [
   "@madeup-video/api-e2e",
   "@madeup-video/contracts",
   "@madeup-video/database",
+  "@madeup-video/migrations",
   "@madeup-video/rental-domain",
   "@madeup-video/repository-tooling",
   "@madeup-video/storefront",

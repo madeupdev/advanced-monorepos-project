@@ -145,6 +145,7 @@ export default defineConfig([
     files: [
       "libs/database/src/lib/database.ts",
       "libs/testing/src/database.ts",
+      "prisma/seed.ts",
     ],
     rules: {
       "@nx/enforce-module-boundaries": [
@@ -154,6 +155,7 @@ export default defineConfig([
           allow: [
             "../../../../generated/prisma/client",
             "../../../generated/prisma/client",
+            "../generated/prisma/client",
           ],
         },
       ],
