@@ -1,0 +1,15 @@
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  sharp: true
+  unrs-resolver: true
+engineStrict: true
+pmOnFail: error
+
+# These plugins come with eslint-config-next. They work with ESLint 10, but
+# don't list it as supported yet.
+overrides:
+  "eslint-plugin-import>eslint:peer": "^10"
+  "eslint-plugin-jsx-a11y>eslint:peer": "^10"
+  "eslint-plugin-react>eslint:peer": "^10"

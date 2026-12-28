@@ -1,0 +1,51 @@
+{
+  "name": "@madeup-video/storefront",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "pnpm db:generate && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "pnpm db:generate && next typegen && tsc --noEmit",
+    "test": "pnpm test:all",
+    "test:all": "pnpm test:unit && pnpm test:integration && pnpm test:e2e",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "tsx tests/helpers/prepare-test-database.ts && vitest run --project integration",
+    "test:e2e": "tsx tests/helpers/prepare-test-database.ts && playwright test",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "pnpm db:generate && prisma db seed"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": "26.15.1",
+    "pnpm": "12.31.0"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "dotenv": "^18.0.10",
+    "next": "16.5.3",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "16.5.3",
+    "prisma": "7.10.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "5.1.2"
+  }
+}
