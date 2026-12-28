@@ -11,6 +11,14 @@ import {
   getCourseVolumeName,
 } from "../../scripts/lib/local-environment.mjs";
 
+for (const variableName of [
+  "POSTGRES_PORT",
+  "DATABASE_URL",
+  "TEST_DATABASE_URL",
+]) {
+  delete process.env[variableName];
+}
+
 const compose = {
   command: "docker",
   prefix: ["compose"],
@@ -146,6 +154,16 @@ test("the pnpm workspace explicitly includes the root package", async () => {
   const workspace = await readFile(workspacePath, "utf8");
 
   assert.match(workspace, /^packages:\s*\n\s+- \.\s*$/mu);
+});
+
+test("environment-sensitive test targets are never replayed from cache", async () => {
+  const nxConfigPath = fileURLToPath(
+    new URL("../../nx.json", import.meta.url),
+  );
+  const nxConfig = JSON.parse(await readFile(nxConfigPath, "utf8"));
+
+  assert.equal(nxConfig.targetDefaults.test.cache, false);
+  assert.equal(nxConfig.targetDefaults.e2e.cache, false);
 });
 
 async function createEnvironmentFiles({

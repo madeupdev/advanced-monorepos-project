@@ -7,6 +7,7 @@ allowBuilds:
   prisma: true
   sharp: true
   unrs-resolver: true
+  nx: true
 engineStrict: true
 pmOnFail: error
 
