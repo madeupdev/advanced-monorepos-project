@@ -101,6 +101,29 @@ export default defineConfig([
     },
   },
   {
+    files: ["tests/tooling/**/*.test.mjs"],
+    rules: {
+      "@nx/enforce-module-boundaries": [
+        "error",
+        {
+          ...boundaryOptions,
+          allow: [
+            "../../apps/admin/config.ts",
+            "../../apps/admin/src/config.ts",
+            "../../apps/api/src/app/config.ts",
+            "../../apps/storefront/lib/config/browser.ts",
+            "../../apps/storefront/lib/config/server.ts",
+            "../../apps/storefront/scripts/next.mjs",
+            "../../scripts/lib/browser-bundle-leakage.mjs",
+            "../../scripts/lib/lecture.mjs",
+            "../../scripts/lib/local-development.mjs",
+            "../../scripts/lib/local-environment.mjs",
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: [
       "apps/storefront/tests/**/*.{ts,tsx}",
       "apps/storefront/playwright.config.ts",

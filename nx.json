@@ -1,5 +1,24 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "sharedGlobals": [
+      "{workspaceRoot}/nx.json",
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/pnpm-lock.yaml",
+      "{workspaceRoot}/tsconfig.base.json"
+    ],
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
+    "unitTestSources": [
+      "default",
+      "{workspaceRoot}/libs/rental-domain/tests/**/*",
+      "{workspaceRoot}/vitest.config.ts",
+      { "runtime": "node --version" },
+      { "runtime": "pnpm --version" }
+    ]
+  },
   "targetDefaults": {
     "build": {
       "cache": true,
@@ -9,8 +28,22 @@
         "{workspaceRoot}/generated/prisma/**/*"
       ]
     },
+    "typecheck": {
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/prisma/**/*",
+        "{workspaceRoot}/prisma.config.ts"
+      ]
+    },
     "test": {
-      "cache": false
+      "cache": false,
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/prisma/**/*",
+        "{workspaceRoot}/prisma.config.ts"
+      ]
     },
     "e2e": {
       "cache": false
@@ -24,6 +57,7 @@
       "plugin": "@nx/playwright/plugin",
       "options": {
         "targetName": "e2e",
+        "ciTargetName": "",
         "installBrowsers": false
       }
     },

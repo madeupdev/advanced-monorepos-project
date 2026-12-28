@@ -200,7 +200,7 @@ importers:
         specifier: ^18.0.10
         version: 18.0.10
       pg:
-        specifier: ^8.23.1
+        specifier: 8.23.1
         version: 8.23.1
     devDependencies:
       '@nestjs/schematics':
