@@ -104,6 +104,7 @@ export default defineConfig([
     files: [
       "apps/storefront/tests/**/*.{ts,tsx}",
       "apps/storefront/playwright.config.ts",
+      "libs/database/tests/**/*.{ts,tsx}",
       "apps/api-e2e/src/**/*.{ts,tsx}",
     ],
     rules: {

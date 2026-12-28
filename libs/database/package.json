@@ -10,5 +10,9 @@
     "@madeup-video/contracts": "workspace:*",
     "@madeup-video/rental-domain": "workspace:*",
     "@prisma/adapter-pg": "7.10.1"
+  },
+  "devDependencies": {
+    "@madeup-video/testing": "workspace:*",
+    "vitest": "5.1.2"
   }
 }

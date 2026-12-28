@@ -7,7 +7,6 @@
     "@fontsource/archivo-black": "^6.0.0",
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@madeup-video/contracts": "workspace:*",
-    "@madeup-video/database": "workspace:*",
     "@madeup-video/ui": "workspace:*",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -18,7 +17,6 @@
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "vitest": "5.1.2"
+    "@types/react-dom": "^19.3.0"
   }
 }
