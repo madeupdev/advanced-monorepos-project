@@ -8,6 +8,7 @@ export default defineConfig([
   { settings: { react: { version: "19.3" } } },
   globalIgnores([
     ".next/**",
+    ".nx/**",
     "coverage/**",
     "generated/prisma/**",
     "next-env.d.ts",
