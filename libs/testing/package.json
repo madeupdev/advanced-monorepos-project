@@ -1,0 +1,16 @@
+{
+  "name": "@madeup-video/testing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./database": "./src/database.ts",
+    "./environment": "./src/environment.ts",
+    "./setup": "./src/setup.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "dotenv": "^18.0.10"
+  }
+}

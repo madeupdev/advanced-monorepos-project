@@ -36,9 +36,7 @@ the exact `packageManager` declaration. It disables pnpm's default
 `download` response, so pnpm cannot silently download or switch to the
 declared release.
 
-The policy file intentionally has no application workspace globs yet. It owns
-root pnpm settings while there is only one application; later lectures will
-expand it with `apps/*` and `libs/*`.
+The same file lists the workspace packages: the root application and `libs/*`.
 
 Install pnpm explicitly with npm:
 

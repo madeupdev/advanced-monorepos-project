@@ -16,8 +16,8 @@
     "test:all": "pnpm test:tooling && pnpm test:unit && pnpm test:integration && pnpm test:e2e",
     "test:tooling": "node --test tests/tooling/**/*.test.mjs",
     "test:unit": "vitest run --project unit",
-    "test:integration": "tsx tests/helpers/prepare-test-database.ts && vitest run --project integration",
-    "test:e2e": "tsx tests/helpers/prepare-test-database.ts && nx e2e",
+    "test:integration": "tsx libs/testing/src/prepare-test-database.ts && vitest run --project integration",
+    "test:e2e": "tsx libs/testing/src/prepare-test-database.ts && nx e2e",
     "db:start": "node scripts/db-start.mjs",
     "db:stop": "node scripts/db-stop.mjs",
     "db:reset": "node scripts/db-reset.mjs",
@@ -37,16 +37,19 @@
   "dependencies": {
     "@fontsource/archivo-black": "^6.0.0",
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "@madeup-video/contracts": "workspace:*",
+    "@madeup-video/database": "workspace:*",
+    "@madeup-video/ui": "workspace:*",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "dotenv": "^18.0.10",
     "next": "16.5.3",
     "pg": "^8.23.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "zod": "^4.6.7"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@madeup-video/testing": "workspace:*",
     "@nx/next": "24.2.1",
     "@nx/playwright": "24.2.1",
     "@playwright/test": "1.66.1",

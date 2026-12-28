@@ -1,10 +1,10 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import type { TitleSummary } from "@madeup-video/contracts";
 import { GET as listTitlesRoute } from "../../app/api/titles/route";
-import type { TitleSummary } from "../../lib/contracts";
 import {
   disconnectTestDatabase,
   resetTestDatabase,
-} from "../helpers/database";
+} from "@madeup-video/testing/database";
 
 type TitlesResponse = {
   titles: TitleSummary[];

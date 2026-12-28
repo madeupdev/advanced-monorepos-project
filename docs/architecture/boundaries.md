@@ -41,10 +41,17 @@ already active.
 
 ## Public entry points
 
-Each library exposes one `src/index.ts`. Consumers import that public entry
-point through its `@madeup-video/*` alias rather than reaching into internal
-files. Internal modules remain free to change without expanding the public
-contract.
+Each library is a pnpm workspace package. The `exports` field in its
+`package.json` names its public entry point, `src/index.ts`. Consumers import
+the package by name rather than reaching into internal files. Internal modules
+remain free to change without expanding the public contract.
+
+`testing` also exports `database`, `environment`, and `setup`. They stay
+separate because importing them reads the test settings or connects to the test
+database.
+
+A project lists every library it imports in its own `package.json`, using
+`workspace:*`. pnpm links only what is listed, so an undeclared import fails.
 
 ## Rejected candidates
 

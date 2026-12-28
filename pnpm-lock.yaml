@@ -196,6 +196,15 @@ importers:
       '@fontsource/atkinson-hyperlegible':
         specifier: ^6.0.0
         version: 6.0.0
+      '@madeup-video/contracts':
+        specifier: workspace:*
+        version: link:libs/contracts
+      '@madeup-video/database':
+        specifier: workspace:*
+        version: link:libs/database
+      '@madeup-video/ui':
+        specifier: workspace:*
+        version: link:libs/ui
       '@prisma/adapter-pg':
         specifier: 7.10.1
         version: 7.10.1
@@ -217,10 +226,10 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
     devDependencies:
+      '@madeup-video/testing':
+        specifier: workspace:*
+        version: link:libs/testing
       '@nx/next':
         specifier: 24.2.1
         version: 24.2.1(6272b0e7517483a2b89186262bc43b13)
@@ -263,6 +272,48 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.1.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.16)(yaml@2.9.0))
+
+  libs/contracts:
+    dependencies:
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+
+  libs/database:
+    dependencies:
+      '@madeup-video/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@madeup-video/rental-domain':
+        specifier: workspace:*
+        version: link:../rental-domain
+      '@prisma/adapter-pg':
+        specifier: 7.10.1
+        version: 7.10.1
+
+  libs/rental-domain:
+    devDependencies:
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.12)(vite@8.1.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.16)(yaml@2.9.0))
+
+  libs/testing:
+    dependencies:
+      '@prisma/adapter-pg':
+        specifier: 7.10.1
+        version: 7.10.1
+      dotenv:
+        specifier: ^18.0.10
+        version: 18.0.10
+
+  libs/ui:
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
 
 packages:
 
@@ -4632,6 +4683,9 @@ packages:
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
 
+  zod@4.4.3:
+    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
+
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
@@ -7584,8 +7638,8 @@ snapshots:
       '@babel/parser': 7.29.8
       eslint: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       hermes-parser: 0.25.1
-      zod: 4.6.7
-      zod-validation-error: 4.0.2(zod@4.6.7)
+      zod: 4.4.3
+      zod-validation-error: 4.0.2(zod@4.4.3)
     transitivePeerDependencies:
       - supports-color
 
@@ -9450,8 +9504,10 @@ snapshots:
       grammex: 3.1.13
       graphmatch: 1.1.1
 
-  zod-validation-error@4.0.2(zod@4.6.7):
+  zod-validation-error@4.0.2(zod@4.4.3):
     dependencies:
-      zod: 4.6.7
+      zod: 4.4.3
+
+  zod@4.4.3: {}
 
   zod@4.6.7: {}

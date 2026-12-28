@@ -1,0 +1,14 @@
+{
+  "name": "@madeup-video/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@madeup-video/contracts": "workspace:*",
+    "@madeup-video/rental-domain": "workspace:*",
+    "@prisma/adapter-pg": "7.10.1"
+  }
+}

@@ -4,18 +4,20 @@ export default defineConfig({
   test: {
     projects: [
       {
+        extends: true,
         test: {
           name: "unit",
-          include: ["tests/unit/**/*.test.ts"],
+          include: ["libs/rental-domain/tests/**/*.test.ts"],
           environment: "node",
         },
       },
       {
+        extends: true,
         test: {
           name: "integration",
           include: ["tests/integration/**/*.test.ts"],
           environment: "node",
-          setupFiles: ["tests/helpers/test-environment.ts"],
+          setupFiles: ["libs/testing/src/setup.ts"],
           fileParallelism: false,
         },
       },
