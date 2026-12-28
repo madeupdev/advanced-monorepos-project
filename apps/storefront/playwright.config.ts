@@ -20,9 +20,9 @@ export default defineConfig({
   workers: 1,
   reporter: [
     ["line"],
-    ["html", { outputFolder: "../../playwright-report", open: "never" }],
+    ["html", { outputFolder: "../../playwright-report/storefront", open: "never" }],
   ],
-  outputDir: "../../test-results",
+  outputDir: "../../test-results/storefront",
   use: {
     baseURL: storefrontOrigin,
     screenshot: "only-on-failure",

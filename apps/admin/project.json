@@ -48,6 +48,19 @@
         "cwd": ".",
         "command": "pnpm exec tsc --noEmit -p apps/admin/tsconfig.json"
       }
+    },
+    "docker:build": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.dockerignore"
+      ],
+      "options": {
+        "cwd": ".",
+        "command": "docker build -f apps/admin/Dockerfile -t madeup-video/admin ."
+      }
     }
   }
 }

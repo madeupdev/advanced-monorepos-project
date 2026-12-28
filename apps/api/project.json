@@ -121,6 +121,21 @@
           "buildTarget": "@madeup-video/api:build:production"
         }
       }
+    },
+    "docker:build": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/prisma/**/*",
+        "{workspaceRoot}/prisma.config.ts",
+        "{workspaceRoot}/.dockerignore"
+      ],
+      "options": {
+        "cwd": ".",
+        "command": "docker build -f apps/api/Dockerfile -t madeup-video/api ."
+      }
     }
   }
 }

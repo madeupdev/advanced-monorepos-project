@@ -32,13 +32,14 @@ test("makes the deterministic unit suite explicitly cacheable from declared inpu
 });
 
 test("keeps database, API-contract, and browser suites uncached without replay outputs", async () => {
-  const [storefront, apiE2e, adminE2e] = await Promise.all([
+  const [storefront, database, apiE2e, adminE2e] = await Promise.all([
     readProject("../../apps/storefront/project.json"),
+    readProject("../../libs/database/project.json"),
     readProject("../../apps/api-e2e/project.json"),
     readProject("../../apps/admin-e2e/project.json"),
   ]);
   const suites = [
-    storefront.targets["test:integration"],
+    database.targets.test,
     apiE2e.targets.test,
     storefront.targets["test:e2e"],
     adminE2e.targets.test,

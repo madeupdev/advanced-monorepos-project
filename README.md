@@ -266,17 +266,46 @@ are available.
 
 ## Continuous integration
 
-CI runs frozen installation, lint, type-checking, unit
-tests, API integration tests, a production build, and the Chromium end-to-end
-journey as separate visible steps. It continues to use a PostgreSQL 17 GitHub
-Actions service rather than Compose and keeps the `madeup_video`
-development/build database separate from the guarded `madeup_video_test` test
-database.
+Every pull request and every push to `main` runs `.github/workflows/ci.yml`:
 
-When Playwright fails, its screenshots and traces are available from the
-workflow run as the short-lived `playwright-failure-evidence` artifact. This is
-deliberately the pre-Nx baseline; affected execution, Nx caching, and
-dependency-aware CI arrive in later lessons.
+- **Always:** lint and the repository tooling tests. They cover files that no
+  application or library owns, such as scripts and workflows.
+- **Only what changed:** `nx affected -t typecheck test build`. `nx-set-shas`
+  chooses the commits to compare. On `main`, that starts from the last commit
+  that passed, so a failed run is never skipped over.
+
+A change to the workflow, `nx.json`, the root `package.json` or the lockfile
+affects every project. CI uses a PostgreSQL 17 service rather than Compose, and
+keeps the `madeup_video` build database separate from the guarded
+`madeup_video_test` database.
+
+One limit to know about: a change inside `apps/api` runs the API and admin tests,
+but not the shop's browser test, because the shop doesn't depend on the API
+project. A change to the shared contracts runs all of them.
+
+When Playwright fails, its screenshots, traces and reports are kept for five
+days as the `playwright-failure-evidence` artifact.
+
+## What ships
+
+Each app has a `Dockerfile` and a `docker:build` target. This lists the apps a
+change reaches, compared with `main`:
+
+```sh
+pnpm exec nx show projects --affected --base=main --withTarget=docker:build
+```
+
+Build one with `pnpm exec nx run @madeup-video/api:docker:build`. The admin and
+storefront images contain their API address, so it's set while building with
+`--build-arg API_ORIGIN=...`. If its port isn't 3333, set `API_PORT` the same way.
+
+Two settings are given when a container starts, never while building:
+
+- **API:** `DATABASE_URL`, because passwords don't belong in an image.
+- **Storefront:** `API_URL`, the address the shop's own server uses to reach the
+  API. Inside a container, `127.0.0.1` is that container and not the API.
+
+Nothing here publishes an image.
 
 ## Toolchain decision
 
