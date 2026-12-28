@@ -7,6 +7,7 @@ on:
       - main
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -17,6 +18,8 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/madeup_video?schema=public
       TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/madeup_video_test?schema=public
+      NX_DAEMON: "false"
+      NX_NO_CLOUD: "true"
 
     services:
       postgres:
@@ -36,6 +39,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          # Nx compares commits, so it needs the history as well as the latest one.
+          fetch-depth: 0
+          filter: tree:0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
@@ -52,6 +59,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # On a pull request the base is the branch it merges into. On main it is the
+      # last commit that passed this workflow, so a failed run is never skipped over.
+      - name: Choose the commits to compare
+        uses: nrwl/nx-set-shas@v5
+
       - name: Create test database
         run: >-
           docker exec "${{ job.services.postgres.id }}"
@@ -60,32 +72,22 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
+      # These always run. They check the whole repository, including files such as
+      # scripts and workflows that don't belong to any one application or library.
+      # Lint runs through Nx, which builds the project graph that the rules need.
       - name: Lint
         run: pnpm lint
-
-      - name: Type-check
-        run: pnpm typecheck
 
       - name: Portable local-development tests
         run: node --test tests/tooling/local-development.test.mjs
 
-      - name: Local environment tooling tests
+      - name: Repository tooling tests
         run: pnpm test:tooling
 
-      - name: Unit tests
-        run: pnpm test:unit
-
-      - name: Integration tests
-        run: pnpm test:integration
-
-      - name: API contract tests
-        run: pnpm test:api
-
-      - name: Production build
-        run: pnpm build
-
-      - name: End-to-end tests
-        run: pnpm test:e2e
+      # These run only for the projects this change can affect. They run one at a
+      # time because they share a database, ports and the generated Prisma client.
+      - name: Type-check, test and build what changed
+        run: pnpm exec nx affected -t typecheck test build --parallel=1
 
       - name: Upload Playwright failure evidence
         if: failure()

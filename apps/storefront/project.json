@@ -85,18 +85,6 @@
         "command": "pnpm exec vitest run --project unit"
       }
     },
-    "test:integration": {
-      "executor": "nx:run-commands",
-      "cache": false,
-      "options": {
-        "cwd": ".",
-        "commands": [
-          "pnpm exec tsx libs/testing/src/prepare-test-database.ts",
-          "pnpm exec vitest run --project integration"
-        ],
-        "parallel": false
-      }
-    },
     "test:e2e": {
       "executor": "nx:run-commands",
       "cache": false,
@@ -116,7 +104,6 @@
         "cwd": ".",
         "commands": [
           "pnpm exec nx run @madeup-video/storefront:test:unit",
-          "pnpm exec nx run @madeup-video/storefront:test:integration",
           "pnpm exec nx run @madeup-video/storefront:test:e2e"
         ],
         "parallel": false

@@ -6,6 +6,14 @@
   "implicitDependencies": ["*"],
   "tags": ["type:tooling", "runtime:server", "scope:workspace"],
   "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": ".",
+        "command": "pnpm exec eslint ."
+      }
+    },
     "test:tooling": {
       "executor": "nx:run-commands",
       "cache": false,

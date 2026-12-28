@@ -3,6 +3,7 @@
   "namedInputs": {
     "sharedGlobals": [
       "{workspaceRoot}/nx.json",
+      "{workspaceRoot}/.github/workflows/ci.yml",
       "{workspaceRoot}/package.json",
       "{workspaceRoot}/pnpm-lock.yaml",
       "{workspaceRoot}/tsconfig.base.json"

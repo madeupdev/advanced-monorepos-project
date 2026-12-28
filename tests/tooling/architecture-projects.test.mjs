@@ -396,7 +396,8 @@ test('repository aggregates cover the API and admin projects', async () => {
   );
   const scripts = packageJson.scripts;
 
-  assert.equal(scripts.lint, 'eslint .');
+  // Nx builds the project graph first. Without it, ESLint skips the boundary rules and passes.
+  assert.equal(scripts.lint, 'nx run @madeup-video/repository-tooling:lint');
   assert.match(scripts.build, /@madeup-video\/api/);
   assert.match(scripts.build, /@madeup-video\/admin/);
   assert.match(scripts.build, /--parallel=1/);
@@ -445,20 +446,41 @@ test('uses the shared contract boundary and keeps its E2E journey self-contained
   assert.equal((playwrightConfig.match(/reuseExistingServer:\s*false/g) ?? []).length, 2);
 });
 
-test('CI validates the complete API and storefront workspace', async () => {
+test('CI always runs the repository checks and scopes the rest to the change', async () => {
   const workflow = await readFile(
     new URL('../../.github/workflows/ci.yml', import.meta.url),
     'utf8',
   );
 
   assert.match(workflow, /run: pnpm lint/);
-  assert.match(workflow, /run: pnpm typecheck/);
   assert.match(workflow, /run: pnpm test:tooling/);
-  assert.match(workflow, /run: pnpm test:unit/);
-  assert.match(workflow, /run: pnpm test:integration/);
-  assert.match(workflow, /run: pnpm build/);
-  assert.match(workflow, /run: pnpm test:api/);
-  assert.match(workflow, /run: pnpm test:e2e/);
+  assert.match(workflow, /fetch-depth: 0/);
+  assert.match(workflow, /uses: nrwl\/nx-set-shas@/);
+  assert.match(workflow, /run: pnpm exec nx affected -t typecheck test build --parallel=1/);
+});
+
+test('every suite belongs to a project that its own code affects', async () => {
+  const suites = [
+    ['libs/database/src/index.ts', '@madeup-video/database'],
+    ['libs/rental-domain/src/index.ts', '@madeup-video/storefront'],
+    ['apps/api/src/main.ts', '@madeup-video/api-e2e'],
+    ['apps/admin/src/main.tsx', '@madeup-video/admin-e2e'],
+    ['.github/workflows/ci.yml', '@madeup-video/database'],
+  ];
+
+  for (const [file, owner] of suites) {
+    const { stdout } = await exec(
+      'pnpm',
+      ['exec', 'nx', 'show', 'projects', '--affected', `--files=${file}`, '--withTarget=test', '--json'],
+      {
+        cwd: root,
+        encoding: 'utf8',
+        env: { ...process.env, NX_DAEMON: 'false', NX_NO_CLOUD: 'true' },
+      },
+    );
+
+    assert.ok(JSON.parse(stdout).includes(owner), `${file} must run the ${owner} tests`);
+  }
 });
 
 test('exposes only the approved library entry points', async () => {

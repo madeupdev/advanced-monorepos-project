@@ -3,5 +3,19 @@
   "name": "@madeup-video/database",
   "projectType": "library",
   "sourceRoot": "libs/database/src",
-  "tags": ["type:data-access", "runtime:server", "scope:rental"]
+  "tags": ["type:data-access", "runtime:server", "scope:rental"],
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": ".",
+        "commands": [
+          "pnpm exec tsx libs/testing/src/prepare-test-database.ts",
+          "pnpm exec vitest run --project integration"
+        ],
+        "parallel": false
+      }
+    }
+  }
 }
