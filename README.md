@@ -14,7 +14,7 @@ with the setup guide in lecture A02.
 
 - Node.js `26.15.1`
 - pnpm `12.31.0`
-- A developer-provided PostgreSQL database
+- Docker with Docker Compose v2 or later
 
 Install Node.js from the [official Node.js download page](https://nodejs.org/en/download)
 or with a version manager of your choice. Install the exact pnpm release without
@@ -40,36 +40,65 @@ package manager), because old releases can't find pnpm 12. Then run
 `mise install` in this folder. With asdf, add the `nodejs` and `pnpm` plugins
 once, then run `asdf install`. Neither tool is required.
 
+Confirm that Docker is running:
+
+```sh
+docker version
+```
+
+Then confirm either supported Compose form. Use the plugin form when it is
+available:
+
+```sh
+docker compose version
+```
+
+If that command is unavailable, use the standalone form:
+
+```sh
+docker-compose version
+```
+
+Repository-owned database commands detect either form. Docker installation and
+administration are outside this project's scope.
+
+## Local ownership boundary
+
+Docker Compose owns one external-infrastructure process: PostgreSQL 17. The
+storefront, Prisma commands, tests, and seed process remain repository-owned
+Node.js processes. PostgreSQL therefore starts and stops independently from
+`pnpm dev`; restarting the storefront does not recreate the database.
+
+Compose creates one named data volume, `madeup-video_postgres-data`. The
+credentials in `compose.yaml` and the committed environment examples are
+non-secret local-development values. Do not reuse them for a deployed
+environment.
+
+Repository commands pin the absolute committed `compose.yaml`, project
+directory, and validated `madeup-video` project identity. Compose variables in
+`.env` or the process environment, plus automatic override files, cannot
+redirect those commands. Controlled isolated verification can select a
+namespaced identity through `COURSE_COMPOSE_PROJECT_NAME`; `POSTGRES_PORT`
+remains the supported local override.
+
 ## Local setup
 
-Install the committed dependencies:
+From a clean checkout, run the complete setup:
 
 ```sh
-pnpm install --frozen-lockfile
+pnpm run setup
 ```
 
-Copy the example environment file:
+Setup validates Node, pnpm, Docker, the Docker daemon, Compose, and the local
+database URLs. It preserves existing `.env` and `.env.test` files, copies the
+committed examples only when either file is absent, installs the frozen
+dependency graph, starts PostgreSQL, and waits for it to become healthy. It
+then ensures that both `madeup_video` and `madeup_video_test` exist and
+generates the Prisma client. It applies committed migrations to the development
+database and loads its deterministic fixtures.
 
-```sh
-cp .env.example .env
-```
-
-Create the `madeup_video` database in your own PostgreSQL service and update
-`DATABASE_URL` in `.env` if its host, port, database name, or credentials differ
-from the example.
-
-Generate the Prisma client, apply the migration, and load the deterministic
-fixtures:
-
-```sh
-pnpm db:generate
-pnpm db:migrate
-pnpm db:seed
-```
-
-The seed resets rental data and creates six titles with fifteen physical copies.
-
-Start the storefront:
+Setup is idempotent and does not start the persistent Next.js development
+process. Start the storefront separately:
 
 ```sh
 pnpm dev
@@ -77,22 +106,102 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+The deterministic seed contains six titles, fifteen physical copies, and no
+rentals.
+
+## Moving between lectures
+
+Each lecture has a starting point. To move this project to one, stop `pnpm dev`
+and run:
+
+```sh
+pnpm run lecture a09
+```
+
+The command:
+
+- saves your changes with `git stash`, including new files;
+- puts any commits you made without a branch on a new branch;
+- deletes build files, such as `node_modules` and `dist`;
+- switches to the code for that lecture;
+- runs setup, which resets the sample data and clears your rentals.
+
+It keeps `.env` and `.env.test`. To see your saved changes, run
+`git stash list`. Run `pnpm run lecture` on its own to list the lectures.
+
+## Focused database commands
+
+Use the narrowest command that matches the job:
+
+```sh
+pnpm run db:check
+pnpm run db:config
+pnpm run db:start
+pnpm run db:status
+pnpm run db:logs
+pnpm run db:stop
+pnpm run db:migrate
+pnpm run db:seed
+```
+
+`db:check` reports both course databases and deterministic seed counts without
+requiring a Compose command form. `db:config` validates and displays the pinned
+PostgreSQL-only Compose configuration through whichever Compose form is
+installed. `db:status` shows the PostgreSQL service state, and `db:logs`
+displays its fifty most recent log lines.
+
+`db:start` starts PostgreSQL and waits for readiness. Running it again is safe.
+`db:stop` stops only the PostgreSQL service and preserves
+`madeup-video_postgres-data`. `db:migrate` applies the migrations already
+committed to `prisma/migrations/`. `db:seed` deterministically restores the six
+titles and fifteen copies and clears rental data.
+
+Reset is deliberately separate and visibly destructive:
+
+```sh
+pnpm run db:reset -- --yes
+```
+
+The command refuses to run without `--yes`. Before mutation it validates the
+toolchain, local database configuration, pinned Compose definition, and exact
+volume ownership labels. Only after preflight succeeds does it remove
+`madeup-video_postgres-data`, recreate PostgreSQL, apply the committed
+migrations, and reseed the development database. It does not derive the
+deletion target from `DATABASE_URL`, scan for arbitrary Docker volumes, or
+affect unrelated containers and volumes.
+
 ## Verification commands
 
-Create a separate test database named `madeup_video_test`, copy
-`.env.test.example` to `.env.test`, and adjust its connection details if
-required. The test harness rejects missing, malformed, non-test, and normal
-development-database URLs before it can reset data.
+Setup creates the dedicated `madeup_video_test` database without preparing its
+schema or fixtures. The integration and end-to-end harnesses apply committed
+migrations and prepare that database when those tests run. The harness
+continues to reject missing, malformed, non-test, and normal development URLs
+before it can reset data.
 
-Install the one browser used by the end-to-end test:
+Application setup and browser-test setup are deliberately separate. On macOS
+and Windows, install the one browser used by the end-to-end test
+once:
 
 ```sh
 pnpm exec playwright install chromium
 ```
 
+On Linux and WSL, install Chromium with its required system dependencies:
+
+```sh
+pnpm exec playwright install --with-deps chromium
+```
+
+`pnpm test:all` requires this browser installation. The environment
+checks—`pnpm run db:config`, `pnpm run db:status`,
+`pnpm run db:check`, and `pnpm test:tooling`—do not require Playwright setup.
+
+Run individual checks or the complete test suite:
+
 ```sh
 pnpm lint
 pnpm typecheck
+pnpm test:tooling
 pnpm test:unit
 pnpm test:integration
 pnpm test:e2e
@@ -109,25 +218,46 @@ runs.
 The Prisma client under `generated/prisma/`, local environment files, framework
 output, Playwright failure artifacts, and installed dependencies are ignored.
 
+## Setup recovery
+
+- **Docker executable missing:** Install Docker with Compose and rerun
+  `pnpm run setup`.
+- **Docker daemon unavailable:** Start Docker, confirm `docker version` shows a
+  server, and rerun the command.
+- **Compose unavailable:** Enable the Compose plugin, v2 or later, or
+  provide the standalone command.
+- **Missing environment file:** Rerun `pnpm run setup`; an existing file is
+  never overwritten.
+- **Invalid database URL:** Compare `.env` with `.env.example` and `.env.test`
+  with `.env.test.example`. Keep the exact course database names and separate
+  the development and test databases.
+- **Port 5432 already in use:** In `.env`, set `POSTGRES_PORT` to an available
+  port and update `DATABASE_URL` to match. In `.env.test`, update
+  `TEST_DATABASE_URL` to that same port. This works in POSIX shells,
+  PowerShell, and Command Prompt without a shell-specific environment command.
+  Do not stop an unrelated database merely to free the port.
+- **PostgreSQL does not become healthy:** The readiness error includes recent
+  PostgreSQL logs. Run `pnpm run db:logs` for a fresh view, correct the reported
+  startup problem, and rerun `pnpm run db:start`.
+
+The root commands use Node.js built-ins and argument arrays rather than
+shell-specific interpolation, so the same workflow applies in macOS and Linux
+terminals, Windows PowerShell, and WSL where Node, pnpm, Docker, and Compose
+are available.
+
 ## Continuous integration
 
 CI runs frozen installation, lint, type-checking, unit
 tests, API integration tests, a production build, and the Chromium end-to-end
-journey as separate visible steps. It uses a PostgreSQL 17 service in GitHub
-Actions rather than introducing local Docker Compose before that course lesson,
-and it keeps the `madeup_video` development/build database separate from the
-guarded `madeup_video_test` test database.
+journey as separate visible steps. It continues to use a PostgreSQL 17 GitHub
+Actions service rather than Compose and keeps the `madeup_video`
+development/build database separate from the guarded `madeup_video_test` test
+database.
 
 When Playwright fails, its screenshots and traces are available from the
 workflow run as the short-lived `playwright-failure-evidence` artifact. This is
 deliberately the pre-Nx baseline; affected execution, Nx caching, and
 dependency-aware CI arrive in later lessons.
-
-## Environment checkpoint boundary
-
-PostgreSQL is developer-provided at this checkpoint. A reproducible Compose
-workflow is intentionally introduced in a later course lesson; this repository
-does not include `compose.yaml` yet.
 
 ## Toolchain decision
 
