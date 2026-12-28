@@ -3,7 +3,7 @@
 The project for the **Advanced Monorepos** course. Made Up Video is a fictional
 shop that rents out films on tape.
 
-At this point it's one Next.js application. You can browse
+At this point it's one Next.js application, in `apps/storefront`. You can browse
 six films, rent a copy as Jamie Vega, see your rentals, and return a copy.
 
 The `main` branch is the finished project. Every lecture also has a starting
@@ -209,11 +209,11 @@ pnpm test:all
 pnpm build
 ```
 
-Unit and integration tests are separate Vitest projects. Database-backed
-integration files run sequentially against the dedicated test database. The
-single Playwright journey starts its own Next.js server on port `3100`, uses one
-Chromium worker with no retries, and resets the same test fixtures before it
-runs.
+Unit and integration tests are separate Vitest projects. The storefront-owned
+integration files live beside the application and run sequentially against the
+dedicated test database. The single storefront-owned Playwright journey starts
+its own Next.js server on port `3100`, uses one Chromium worker with no retries,
+and resets the same test fixtures before it runs.
 
 The Prisma client under `generated/prisma/`, local environment files, framework
 output, Playwright failure artifacts, and installed dependencies are ignored.

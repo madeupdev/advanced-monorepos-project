@@ -36,7 +36,7 @@ the exact `packageManager` declaration. It disables pnpm's default
 `download` response, so pnpm cannot silently download or switch to the
 declared release.
 
-The same file lists the workspace packages: the root application and `libs/*`.
+The same file lists the workspace packages: `apps/*` and `libs/*`.
 
 Install pnpm explicitly with npm:
 

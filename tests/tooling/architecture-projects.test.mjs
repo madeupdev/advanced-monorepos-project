@@ -32,6 +32,53 @@ test('models only the storefront and five approved libraries', async () => {
   ]);
 });
 
+test('locates the storefront at its canonical application root', async () => {
+  const { stdout } = await exec(
+    'pnpm',
+    ['exec', 'nx', 'show', 'project', '@madeup-video/storefront', '--json'],
+    { cwd: root, encoding: 'utf8' },
+  );
+
+  assert.equal(JSON.parse(stdout).root, 'apps/storefront');
+});
+
+test('preserves the accepted storefront dependency edges', async () => {
+  const { stdout } = await exec(
+    'pnpm',
+    ['exec', 'nx', 'graph', '--file=stdout'],
+    { cwd: root, encoding: 'utf8' },
+  );
+  const graph = JSON.parse(stdout).graph;
+
+  assert.deepEqual(
+    graph.dependencies['@madeup-video/storefront']
+      .map(({ target }) => target)
+      .sort(),
+    [
+      '@madeup-video/contracts',
+      '@madeup-video/database',
+      '@madeup-video/rental-domain',
+      '@madeup-video/testing',
+      '@madeup-video/ui',
+    ],
+  );
+});
+
+test('tracks root Prisma sources as cached storefront build inputs', async () => {
+  const project = JSON.parse(
+    await readFile(
+      new URL('../../apps/storefront/project.json', import.meta.url),
+    ),
+  );
+
+  assert.deepEqual(project.targets.build.inputs, [
+    'default',
+    '^default',
+    '{workspaceRoot}/prisma/**/*',
+    '{workspaceRoot}/prisma.config.ts',
+  ]);
+});
+
 test('exposes only the approved library entry points', async () => {
   const entryPoints = {
     contracts: ['.'],
