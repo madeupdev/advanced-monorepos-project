@@ -6,9 +6,9 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "lecture": "node scripts/lecture.mjs",
-    "dev": "next dev",
-    "build": "pnpm db:generate && next build",
-    "start": "next start",
+    "dev": "nx next:dev",
+    "build": "pnpm db:generate && nx next:build",
+    "start": "nx next:start",
     "lint": "eslint .",
     "typecheck": "pnpm db:generate && next typegen && tsc --noEmit",
     "test": "pnpm test:all",
@@ -16,7 +16,7 @@
     "test:tooling": "node --test tests/tooling/**/*.test.mjs",
     "test:unit": "vitest run --project unit",
     "test:integration": "tsx tests/helpers/prepare-test-database.ts && vitest run --project integration",
-    "test:e2e": "tsx tests/helpers/prepare-test-database.ts && playwright test",
+    "test:e2e": "tsx tests/helpers/prepare-test-database.ts && nx e2e",
     "db:start": "node scripts/db-start.mjs",
     "db:stop": "node scripts/db-stop.mjs",
     "db:reset": "node scripts/db-reset.mjs",
@@ -46,6 +46,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@nx/next": "24.2.1",
+    "@nx/playwright": "24.2.1",
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
@@ -53,6 +55,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.3",
+    "nx": "24.2.1",
     "prisma": "7.10.1",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
