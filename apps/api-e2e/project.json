@@ -4,6 +4,7 @@
   "projectType": "application",
   "sourceRoot": "apps/api-e2e/src",
   "tags": ["type:test", "runtime:server", "scope:rental"],
+  "metadata": { "owners": ["robdonn"] },
   "implicitDependencies": ["@madeup-video/api"],
   "targets": {
     "lint": {

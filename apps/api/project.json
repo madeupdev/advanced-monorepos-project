@@ -4,6 +4,7 @@
   "sourceRoot": "apps/api/src",
   "projectType": "application",
   "tags": ["type:app", "runtime:server", "scope:rental"],
+  "metadata": { "owners": ["robdonn"] },
   "targets": {
     "build": {
       "executor": "nx:run-commands",

@@ -4,6 +4,7 @@
   "projectType": "application",
   "sourceRoot": "prisma",
   "tags": ["type:migrations", "runtime:server", "scope:rental"],
+  "metadata": { "owners": ["robdonn"] },
   "targets": {
     "docker:build": {
       "executor": "nx:run-commands",

@@ -22,7 +22,8 @@ runtime, dependency, public-contract, or useful task boundary.
 The five entries from `contracts` through `testing` are the complete approved
 public library set. Repository tooling is an internal workspace project, not a
 library that application code may consume. A candidate must add a meaningful
-boundary, not merely provide another folder name.
+boundary, not merely provide another folder name. See
+[ownership](ownership.md) for the questions to ask first.
 
 ## Tag dimensions
 

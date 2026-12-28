@@ -5,6 +5,7 @@
   "sourceRoot": "tests/tooling",
   "implicitDependencies": ["*"],
   "tags": ["type:tooling", "runtime:server", "scope:workspace"],
+  "metadata": { "owners": ["robdonn"] },
   "targets": {
     "lint": {
       "executor": "nx:run-commands",

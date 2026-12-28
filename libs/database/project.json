@@ -4,6 +4,7 @@
   "projectType": "library",
   "sourceRoot": "libs/database/src",
   "tags": ["type:data-access", "runtime:server", "scope:rental"],
+  "metadata": { "owners": ["robdonn"] },
   "targets": {
     "test": {
       "executor": "nx:run-commands",

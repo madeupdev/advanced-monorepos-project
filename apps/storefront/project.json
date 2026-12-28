@@ -4,6 +4,7 @@
   "projectType": "application",
   "sourceRoot": "apps/storefront",
   "tags": ["type:app", "runtime:universal", "scope:storefront"],
+  "metadata": { "owners": ["robdonn"] },
   "implicitDependencies": ["@madeup-video/rental-domain"],
   "targets": {
     "build": {

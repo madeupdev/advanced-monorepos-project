@@ -1,0 +1,19 @@
+# The last matching line wins, so the general rule comes first.
+* @robdonn
+
+/apps/admin/ @robdonn
+/apps/admin-e2e/ @robdonn
+/apps/api/ @robdonn
+/apps/api-e2e/ @robdonn
+/apps/storefront/ @robdonn
+/libs/contracts/ @robdonn
+/libs/database/ @robdonn
+/libs/rental-domain/ @robdonn
+/libs/testing/ @robdonn
+/libs/ui/ @robdonn
+/prisma/ @robdonn
+/tests/tooling/ @robdonn
+
+# Shared by every project
+/.github/ @robdonn
+/scripts/ @robdonn

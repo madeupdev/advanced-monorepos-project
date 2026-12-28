@@ -5,6 +5,7 @@
   "sourceRoot": "apps/admin-e2e/src",
   "implicitDependencies": ["@madeup-video/admin", "@madeup-video/api"],
   "tags": ["type:test", "runtime:browser", "scope:rental"],
+  "metadata": { "owners": ["robdonn"] },
   "targets": {
     "lint": {
       "executor": "nx:run-commands",
