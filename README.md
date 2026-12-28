@@ -3,7 +3,8 @@
 The project for the **Advanced Monorepos** course. Made Up Video is a fictional
 shop that rents out films on tape.
 
-At this point it's one Next.js application, in `apps/storefront`. You can browse
+At this point it has a Next.js shop in `apps/storefront` and a NestJS API in
+`apps/api`. You can browse
 six films, rent a copy as Jamie Vega, see your rentals, and return a copy.
 
 The `main` branch is the finished project. Every lecture also has a starting

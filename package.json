@@ -7,16 +7,19 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "lecture": "node scripts/lecture.mjs",
-    "dev": "nx run @madeup-video/storefront:dev",
-    "build": "nx run @madeup-video/storefront:build",
+    "dev": "nx run-many -t dev --projects=@madeup-video/api,@madeup-video/storefront --parallel=2",
+    "dev:storefront": "nx run-many -t dev --projects=@madeup-video/api,@madeup-video/storefront --parallel=2",
+    "dev:api": "nx run @madeup-video/api:dev",
+    "build": "pnpm db:generate && nx run-many -t build --projects=@madeup-video/api,@madeup-video/storefront --parallel=1",
     "start": "nx run @madeup-video/storefront:start",
     "lint": "eslint .",
-    "typecheck": "nx run @madeup-video/storefront:typecheck",
+    "typecheck": "pnpm db:generate && nx run-many -t typecheck --projects=@madeup-video/api,@madeup-video/api-e2e,@madeup-video/storefront",
     "test": "pnpm test:all",
-    "test:all": "pnpm test:tooling && pnpm test:unit && pnpm test:integration && pnpm test:e2e",
+    "test:all": "pnpm test:tooling && pnpm test:unit && pnpm test:integration && pnpm test:api && pnpm test:e2e",
     "test:tooling": "node --test tests/tooling/**/*.test.mjs",
     "test:unit": "nx run @madeup-video/storefront:test:unit",
     "test:integration": "nx run @madeup-video/storefront:test:integration",
+    "test:api": "nx run @madeup-video/api-e2e:test",
     "test:e2e": "nx run @madeup-video/storefront:test:e2e",
     "db:start": "node scripts/db-start.mjs",
     "db:stop": "node scripts/db-stop.mjs",
@@ -41,10 +44,17 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@nestjs/schematics": "12.1.0",
     "@nx/eslint-plugin": "24.2.1",
+    "@nx/js": "24.2.1",
+    "@nx/nest": "24.2.1",
     "@nx/next": "24.2.1",
+    "@nx/node": "24.2.1",
     "@nx/playwright": "24.2.1",
+    "@nx/web": "24.2.1",
+    "@nx/webpack": "24.2.1",
     "@playwright/test": "1.66.1",
+    "@swc/helpers": "~0.5.24",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "eslint": "^10.17.0",
@@ -53,6 +63,9 @@
     "prisma": "7.10.1",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "webpack": "~5.107.2",
+    "webpack-cli": "^7.3.4",
+    "webpack-dev-server": "^6.4.1"
   }
 }

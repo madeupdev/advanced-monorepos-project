@@ -104,13 +104,14 @@ export default defineConfig([
     files: [
       "apps/storefront/tests/**/*.{ts,tsx}",
       "apps/storefront/playwright.config.ts",
+      "apps/api-e2e/src/**/*.{ts,tsx}",
     ],
     rules: {
       "@nx/enforce-module-boundaries": [
         "error",
         {
           ...boundaryOptions,
-          allow: ["@madeup-video/testing/*"],
+          allow: ["@madeup-video/testing/*", "../../api/src/app/*"],
         },
       ],
     },
@@ -135,6 +136,7 @@ export default defineConfig([
   },
   globalIgnores([
     "apps/storefront/.next/**",
+    "**/dist/**",
     ".nx/**",
     "coverage/**",
     "generated/prisma/**",

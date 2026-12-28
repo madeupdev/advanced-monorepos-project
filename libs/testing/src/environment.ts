@@ -3,7 +3,10 @@ import { resolve } from "node:path";
 import { config, parse } from "dotenv";
 
 const testEnvironmentPath = resolve(".env.test");
-const incomingDevelopmentDatabaseUrl = process.env.DATABASE_URL;
+// The browser tests start the apps with DATABASE_URL set to the test database,
+// and say so with TEST_SERVER. The .env files are still checked below.
+const incomingDevelopmentDatabaseUrl =
+  process.env.TEST_SERVER === "true" ? undefined : process.env.DATABASE_URL;
 
 config({ path: testEnvironmentPath, quiet: true });
 
